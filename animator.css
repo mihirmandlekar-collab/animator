@@ -1,0 +1,1139 @@
+/* All styling for the Animator app. Its code only attaches class names. */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; }
+
+/* ── Layout: two columns ─────────────────────────────────────────────────── */
+
+.app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background: #1a1a2e;
+  color: #d4c5a0;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+}
+
+/* Left column: the code editor. */
+.code-col {
+  width: 42%;
+  min-width: 320px;
+  max-width: 720px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid #3a3a5e;
+  background: #0f0f1e;
+}
+
+/* The code column stays in the DOM when collapsed, so CodeMirror keeps its
+   state; hiding it gives the right column the full width. */
+.app.code-hidden .code-col { display: none; }
+
+/* Small buttons for layout and playback controls. */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2a2a4a;
+  color: #d4c5a0;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 5px 8px;
+}
+.icon-btn:hover { background: #3a3a5e; }
+
+/* ── Code panel (left column) ───────────────────────────────────────────── */
+
+.drawing-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  color: #b8a888;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.drawing-select {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid #4a4a8a;
+  border-radius: 4px;
+  background: #0d0d1a;
+  color: #d4c5a0;
+  font: inherit;
+}
+
+.code-panel {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #1a1a3e;
+  border-bottom: 1px solid #3a3a5e;
+}
+.code-title {
+  color: #e8d8b0;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+}
+
+/* Wrapper holding the editor. */
+.code-editor-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+/* CodeMirror mount node: grows to fill the panel. */
+.code-editor {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  background: #0d0d1a;
+}
+.code-editor .cm-editor { width: 100%; height: 100%; }
+
+/* Collapsible reference of the built-ins available to draw functions. */
+.reference {
+  margin: 8px 14px 0;
+  border: 1px solid #3a3a5e;
+  border-radius: 4px;
+  background: #0d0d1a;
+  overflow: hidden;
+}
+.reference-summary {
+  padding: 6px 12px;
+  cursor: pointer;
+  color: #b8a888;
+  font-family: monospace;
+  font-size: 12px;
+  user-select: none;
+}
+.reference-summary:hover { color: #e8d8b0; }
+.reference-body {
+  padding: 4px 12px 10px;
+  border-top: 1px solid #3a3a5e;
+}
+.reference-group { margin-top: 8px; }
+.reference-group-title {
+  color: #8a8aca;
+  font-family: monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+.reference-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 1px 0;
+}
+.reference-sig {
+  color: #89ddff;
+  font-family: monospace;
+  font-size: 12px;
+  white-space: pre;
+}
+.reference-desc { color: #6a7a8a; font-size: 11px; }
+
+/* ── Animation area (right column) ──────────────────────────────────────── */
+
+.basketball-game {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  container-type: size;
+}
+
+.game-mode-picker {
+  position: absolute;
+  z-index: 10;
+  top: 12px;
+  left: 12px;
+  width: min(340px, calc(100% - 24px));
+}
+
+.game-hud {
+  position: absolute;
+  z-index: 11;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
+}
+
+.hud-panel {
+  min-width: 116px;
+  padding: 8px 10px;
+  border: 1px solid #3a3a5e;
+  border-radius: 6px;
+  background: #0f0f1eee;
+  color: #eee8d8;
+}
+
+.hud-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hud-label {
+  color: #d4c5a0;
+  font-size: clamp(9px, 1cqw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.hud-count {
+  font-size: clamp(10px, 1.1cqw, 14px);
+  font-weight: 700;
+}
+
+.hud-icons,
+.win-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.strike-icon {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  border: 1px solid #211713;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #f5a044, #dc7026 58%, #9d411c);
+}
+
+.strike-icon::before,
+.strike-icon::after {
+  position: absolute;
+  content: "";
+  border: 1px solid #211713;
+  border-radius: 50%;
+}
+
+.strike-icon::before { inset: 0 28%; }
+.strike-icon::after { inset: 28% 0; }
+.strike-icon.spent { filter: grayscale(1); opacity: 0.28; }
+
+.win-icons { gap: 2px; }
+
+.win-icon {
+  color: #6b6b72;
+  font-size: clamp(14px, 1.3cqw, 18px);
+  line-height: 1;
+}
+
+.win-icon.earned {
+  color: #ffd45e;
+  text-shadow: 0 0 5px #ffd45e66;
+}
+
+.game-end-overlay {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #0a1021b8;
+  backdrop-filter: blur(4px);
+}
+
+.game-end-card {
+  width: min(420px, 100%);
+  padding: 28px 30px;
+  border: 1px solid #6c6d91;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #222642, #121528);
+  box-shadow: 0 14px 42px #050713aa;
+  color: #f2ecdc;
+  text-align: center;
+}
+
+.game-end-card.game-won {
+  border-color: #e7bf55;
+  box-shadow: 0 0 28px #e7bf5555, 0 14px 42px #050713aa;
+}
+
+.game-end-icon {
+  margin-bottom: 8px;
+  font-size: 42px;
+}
+
+.game-end-title {
+  font-size: clamp(24px, 3cqw, 34px);
+  font-weight: 750;
+}
+
+.game-end-subtitle {
+  margin-top: 8px;
+  color: #d4c5a0;
+  font-size: clamp(14px, 1.5cqw, 18px);
+}
+
+.celebration-icons {
+  margin-bottom: 10px;
+  font-size: clamp(20px, 2.4cqw, 28px);
+  animation: celebration-bounce 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes celebration-bounce {
+  to { transform: translateY(-5px) scale(1.05); }
+}
+
+.replay-button {
+  min-width: 140px;
+  margin-top: 22px;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 6px;
+  background: #e4b943;
+  color: #1a1a2e;
+  cursor: pointer;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.replay-button:hover { background: #f0cb62; }
+.replay-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.game-animation-canvas { display: none; }
+
+.canvas-area {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a14;
+  container-type: size;
+}
+
+.basketball-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #51bdf2 0%, #b8eaff 56%, #72c957 56%, #398e3e 100%);
+}
+
+.distant-hoop {
+  position: absolute;
+  left: 50%;
+  top: 21%;
+  width: 18cqw;
+  height: 36cqh;
+  transform: translateX(-50%);
+}
+
+.basketball-players {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.player {
+  position: absolute;
+  bottom: 0;
+  width: 15cqw;
+  height: 43cqh;
+  filter: drop-shadow(0 2px 2px #26352c55);
+}
+
+.player-one {
+  left: 4.5%;
+  --skin-color: #986143;
+  --hair-color: #30231e;
+  --jersey-color: #f5f2e9;
+  --shorts-color: #c64a3f;
+}
+
+.player-two {
+  left: 23.5%;
+  --skin-color: #b17e60;
+  --hair-color: #211b19;
+  --jersey-color: #3975a8;
+  --shorts-color: #d6ad36;
+}
+
+.player-three {
+  left: 42.5%;
+  --skin-color: #d4a27f;
+  --hair-color: #493328;
+  --jersey-color: #e2ad36;
+  --shorts-color: #58466f;
+}
+
+.player-four {
+  left: 61.5%;
+  --skin-color: #d8aa84;
+  --hair-color: #241d1a;
+  --jersey-color: #498b58;
+  --shorts-color: #f5f2e9;
+}
+
+.player-five {
+  left: 80.5%;
+  --skin-color: #d39a72;
+  --hair-color: #76533d;
+  --jersey-color: #35383e;
+  --shorts-color: #e87932;
+}
+
+.player-figure {
+  position: absolute;
+  inset: 0;
+}
+
+.player-ball {
+  position: absolute;
+  z-index: 0;
+  width: 26%;
+  aspect-ratio: 1;
+  border: 1.5px solid #1b1715;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #f5a044, #dc7026 58%, #9d411c);
+  box-shadow: inset -2px -2px 3px #703016aa, 1px 2px 2px #0005;
+}
+
+.player-ball::before,
+.player-ball::after {
+  position: absolute;
+  content: "";
+  border: 1px solid #171412;
+  border-radius: 50%;
+}
+
+.player-ball::before {
+  inset: 0 28%;
+}
+
+.player-ball::after {
+  inset: 28% 0;
+}
+
+.player-one .player-ball {
+  left: 37%;
+  top: 35%;
+}
+
+.player-two .player-ball {
+  left: 37%;
+  top: 49%;
+}
+
+.player-three .player-ball {
+  left: 37%;
+  top: -25%;
+}
+
+.player-four .player-ball {
+  left: 37%;
+  top: -27%;
+}
+
+.player-five .player-ball {
+  left: 37%;
+  top: 55%;
+}
+
+.player-one.shot-taken {
+  --shot-apex-y: -58cqh;
+  --shot-end-y: -41cqh;
+  --shot-ground-y: -18cqh;
+}
+
+.player-two.shot-taken {
+  --shot-apex-y: -64cqh;
+  --shot-end-y: -47cqh;
+  --shot-ground-y: -24cqh;
+}
+
+.player-three.shot-taken {
+  --shot-apex-y: -32cqh;
+  --shot-end-y: -15cqh;
+  --shot-ground-y: 8cqh;
+}
+
+.player-four.shot-taken {
+  --shot-apex-y: -31cqh;
+  --shot-end-y: -14cqh;
+  --shot-ground-y: 9cqh;
+}
+
+.player-five.shot-taken {
+  --shot-apex-y: -66cqh;
+  --shot-end-y: -50cqh;
+  --shot-ground-y: -26cqh;
+}
+
+.player-one.shot-made { --shot-x: 38cqw; }
+.player-two.shot-made { --shot-x: 19cqw; }
+.player-three.shot-made { --shot-x: 0cqw; }
+.player-four.shot-made { --shot-x: -19cqw; }
+.player-five.shot-made { --shot-x: -38cqw; }
+
+.player-one.shot-missed { --shot-x: 52cqw; }
+.player-two.shot-missed { --shot-x: 7cqw; }
+.player-three.shot-missed { --shot-x: -10cqw; }
+.player-four.shot-missed { --shot-x: -27cqw; }
+.player-five.shot-missed { --shot-x: -27cqw; }
+
+.player-one.shot-backboard {
+  --shot-x: 33cqw;
+  --shot-end-y: -47cqh;
+}
+
+.player-two.shot-backboard {
+  --shot-x: 24cqw;
+  --shot-end-y: -53cqh;
+}
+
+.player-four.shot-backboard {
+  --shot-x: -23cqw;
+  --shot-end-y: -20cqh;
+}
+
+.player.shot-taken {
+  z-index: 3;
+}
+
+.player.shot-taken .player-shadow,
+.player.shot-taken .player-figure > :not(.player-ball) {
+  filter: grayscale(1) brightness(0.72);
+}
+
+.player.shot-taken .player-ball {
+  animation:
+    basketball-shot-x 1.6s linear forwards,
+    basketball-shot-y 1.6s linear forwards,
+    basketball-shot-fade 1.6s linear forwards;
+}
+
+.player.shot-backboard .player-ball {
+  animation-name:
+    basketball-shot-x-backboard,
+    basketball-shot-y-backboard,
+    basketball-shot-fade;
+}
+
+@keyframes basketball-shot-x {
+  0% { transform: translateX(0) scale(1); }
+  65% { transform: translateX(var(--shot-x)) scale(0.38); }
+  85% { transform: translateX(var(--shot-x)) scale(0.46); }
+  100% { transform: translateX(var(--shot-x)) scale(0.05); }
+}
+
+@keyframes basketball-shot-y {
+  0% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.18, 0.7, 0.25, 1);
+  }
+  45% {
+    translate: 0 var(--shot-apex-y);
+    animation-timing-function: cubic-bezier(0.72, 0, 0.84, 0.35);
+  }
+  65% {
+    translate: 0 var(--shot-end-y);
+    animation-timing-function: cubic-bezier(0.15, 0.65, 0.3, 1);
+  }
+  100% { translate: 0 var(--shot-ground-y); }
+}
+
+@keyframes basketball-shot-x-backboard {
+  0% { transform: translateX(0) scale(1); }
+  58% { transform: translateX(var(--shot-x)) scale(0.38); }
+  62% {
+    transform: translateX(calc(var(--shot-x) - 1.2cqw)) scale(0.4);
+  }
+  66% { transform: translateX(var(--shot-x)) scale(0.42); }
+  85% { transform: translateX(var(--shot-x)) scale(0.46); }
+  100% { transform: translateX(var(--shot-x)) scale(0.05); }
+}
+
+@keyframes basketball-shot-y-backboard {
+  0% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.18, 0.7, 0.25, 1);
+  }
+  45% {
+    translate: 0 var(--shot-apex-y);
+    animation-timing-function: cubic-bezier(0.72, 0, 0.84, 0.35);
+  }
+  58% {
+    translate: 0 var(--shot-end-y);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  62% {
+    translate: 0 calc(var(--shot-end-y) + 1.3cqh);
+    animation-timing-function: cubic-bezier(0.2, 0, 0.4, 1);
+  }
+  66% { translate: 0 calc(var(--shot-end-y) + 0.5cqh); }
+  100% { translate: 0 var(--shot-ground-y); }
+}
+
+@keyframes basketball-shot-fade {
+  0%, 90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.player-shadow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 1%;
+  height: 3%;
+  border-radius: 50%;
+  background: #25452d88;
+}
+
+.player-head {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 36%;
+  width: 28%;
+  height: 18%;
+  border-radius: 46% 46% 43% 43%;
+  background: var(--skin-color);
+  box-shadow: inset -3px -2px 4px #0002;
+}
+
+.player-head::before {
+  position: absolute;
+  top: -2%;
+  left: -3%;
+  width: 106%;
+  height: 39%;
+  border-radius: 50% 50% 24% 24%;
+  background: var(--hair-color);
+  content: "";
+}
+
+.player-neck {
+  position: absolute;
+  z-index: 1;
+  top: 14%;
+  left: 43%;
+  width: 14%;
+  height: 9%;
+  background: var(--skin-color);
+}
+
+.player-arm {
+  position: absolute;
+  z-index: 1;
+  top: 23%;
+  width: 21%;
+  height: 43%;
+  border-radius: 30%;
+  background:
+    linear-gradient(90deg, #0002, transparent 36%, #fff2 72%, #0001),
+    var(--skin-color);
+  clip-path: polygon(24% 0, 76% 0, 89% 3%, 97% 9%, 100% 17%, 96% 25%, 91% 33%, 87% 42%, 84% 50%, 84% 56%, 87% 64%, 92% 73%, 98% 86%, 96% 93%, 90% 98%, 78% 100%, 24% 100%, 12% 97%, 5% 92%, 2% 86%, 8% 77%, 13% 68%, 17% 59%, 18% 52%, 15% 44%, 11% 37%, 7% 29%, 2% 20%, 0 13%, 4% 7%, 12% 3%);
+}
+
+.player-arm::after {
+  position: absolute;
+  top: 54%;
+  left: 19%;
+  width: 62%;
+  height: 2%;
+  border-radius: 50%;
+  background: #0002;
+  content: "";
+}
+
+.player-arm-left {
+  left: 2%;
+  transform: rotate(3deg);
+  transform-origin: top center;
+}
+
+.player-arm-right {
+  right: 2%;
+  transform: rotate(-3deg);
+  transform-origin: top center;
+}
+
+.player-one .player-arm {
+  z-index: 1;
+  top: 22%;
+  width: 26%;
+  height: 24%;
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, #0002, transparent 45%, #fff2 75%, #0001),
+    var(--skin-color);
+  clip-path: polygon(72% 0, 89% 2%, 100% 11%, 96% 24%, 82% 37%, 68% 50%, 64% 58%, 72% 54%, 88% 50%, 78% 58%, 64% 58%, 48% 60%, 34% 64%, 18% 63%, 5% 57%, 0 46%, 5% 35%, 20% 28%, 36% 20%, 52% 12%, 64% 5%);
+}
+
+.player-one .player-arm::after {
+  display: none;
+}
+
+.player-one .player-arm-left {
+  left: 10%;
+  transform: none;
+}
+
+.player-one .player-arm-right {
+  right: 10%;
+  transform: scaleX(-1);
+}
+
+.player-one .player-arm {
+  width: 34%;
+  height: 32%;
+}
+
+.player-one .player-arm-left {
+  left: 2%;
+}
+
+.player-one .player-arm-right {
+  right: 2%;
+}
+
+.player-two .player-arm,
+.player-five .player-arm {
+  top: 22%;
+  width: 24%;
+  height: 38%;
+}
+
+.player-two .player-arm {
+  top: 18%;
+  width: 22%;
+  height: 36%;
+}
+
+.player-two .player-arm-left {
+  transform: rotate(6deg);
+}
+
+.player-two .player-arm-right {
+  transform: rotate(-6deg);
+}
+
+.player-two .player-arm-left,
+.player-five .player-arm-left {
+  left: 18%;
+  transform: rotate(4deg);
+}
+
+.player-two .player-arm-right,
+.player-five .player-arm-right {
+  right: 18%;
+  transform: rotate(-4deg);
+}
+
+.player-three .player-arm,
+.player-four .player-arm {
+  z-index: 4;
+  top: 20%;
+  width: 26%;
+  height: 42%;
+}
+
+.player-three .player-arm {
+  width: 28%;
+  height: 40%;
+}
+
+.player-three .player-arm::after,
+.player-four .player-arm::after {
+  top: 50%;
+  left: 54%;
+  width: 42%;
+  height: 3%;
+  background: #0003;
+}
+
+.player-three .player-arm::after {
+  top: 40%;
+  left: 54%;
+}
+
+.player-three .player-arm {
+  clip-path: polygon(32% 0, 68% 0, 77% 8%, 84% 22%, 92% 30%, 104% 38%, 102% 44%, 94% 50%, 82% 56%, 68% 64%, 52% 74%, 36% 84%, 26% 94%, 10% 100%, 12% 91%, 28% 69%, 44% 57%, 58% 46%, 60% 40%, 46% 31%, 40% 22%, 35% 15%);
+}
+
+.player-four .player-arm {
+  clip-path: polygon(32% 0, 68% 0, 77% 8%, 84% 22%, 92% 38%, 94% 48%, 94% 54%, 88% 60%, 85% 70%, 82% 80%, 77% 90%, 77% 100%, 33% 100%, 38% 90%, 43% 80%, 48% 70%, 55% 60%, 57% 54%, 46% 41%, 40% 28%, 35% 15%);
+}
+
+.player-three .player-arm-left {
+  left: 16%;
+  transform: rotate(182deg);
+}
+
+.player-three .player-arm-right {
+  right: 16%;
+  transform: rotate(-182deg) scaleX(-1);
+}
+
+.player-four .player-arm-left {
+  left: 16%;
+  transform: rotate(183deg);
+}
+
+.player-four .player-arm-right {
+  right: 16%;
+  transform: rotate(-183deg) scaleX(-1);
+}
+
+.player-jersey {
+  position: absolute;
+  z-index: 2;
+  top: 17%;
+  left: 19%;
+  width: 62%;
+  height: 45%;
+  background:
+    linear-gradient(90deg, #0003, transparent 22%, transparent 78%, #0003),
+    var(--jersey-color);
+  border: 0;
+  clip-path: polygon(0 6%, 28% 0, 38% 7%, 62% 7%, 72% 0, 100% 6%, 90% 43%, 91% 100%, 9% 100%, 10% 43%);
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+  pointer-events: auto;
+}
+
+.player-jersey:disabled {
+  cursor: default;
+}
+
+.player-jersey:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.jersey-name,
+.jersey-number {
+  position: absolute;
+  left: 0;
+  right: 0;
+  color: #633b7e;
+  font-family: system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.jersey-name {
+  top: 24%;
+  font-size: clamp(6px, 1.1cqw, 12px);
+  letter-spacing: 0.02em;
+}
+
+.jersey-number {
+  top: 42%;
+  font-size: clamp(8px, 1.45cqw, 16px);
+}
+
+.curry-lettering { color: #efcf51; }
+.antetokounmpo-lettering { color: #b83a36; }
+.tatum-lettering { color: #f5f2e9; }
+.brunson-lettering { color: #e87932; }
+.jersey-name.antetokounmpo-name {
+  font-size: clamp(4px, 0.72cqw, 9px);
+  letter-spacing: 0;
+}
+
+.player-shorts {
+  position: absolute;
+  z-index: 3;
+  top: 57%;
+  left: 24%;
+  width: 52%;
+  height: 19%;
+  background: linear-gradient(90deg, #0003, transparent 45%, #0002), var(--shorts-color);
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 56% 100%, 50% 38%, 44% 100%, 6% 100%);
+}
+
+.player-leg {
+  position: absolute;
+  z-index: 2;
+  top: 75%;
+  width: 16%;
+  height: 22%;
+  border-radius: 0 0 35% 35%;
+  background: var(--skin-color);
+  box-shadow: inset -2px 0 3px #0002;
+}
+
+.player-leg-left { left: 31%; }
+.player-leg-right { right: 31%; }
+
+.player-shoe {
+  position: absolute;
+  z-index: 4;
+  bottom: 0;
+  width: 25%;
+  height: 6%;
+  border-radius: 45% 45% 24% 24%;
+  background: linear-gradient(#41464a, #202529);
+}
+
+.player-shoe-left { left: 22%; }
+.player-shoe-right { right: 22%; }
+
+.hoop-ground-shadow {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 1%;
+  height: 3%;
+  border-radius: 50%;
+  background: #286d35aa;
+}
+
+.hoop-pole {
+  position: absolute;
+  z-index: 0;
+  left: 47%;
+  top: 15%;
+  bottom: 3%;
+  width: 6%;
+  border: 1px solid #525b60;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #667278, #e0e5e5 45%, #788287);
+  box-shadow: 2px 2px 3px #26482f66;
+}
+
+.hoop-backboard {
+  position: absolute;
+  z-index: 1;
+  left: 14%;
+  top: 2%;
+  width: 72%;
+  height: 23%;
+  border: max(2px, 0.35cqw) solid #56616a;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #f8fcff, #d9e8ef);
+  box-shadow: 2px 3px 5px #25425c66;
+}
+
+.backboard-target {
+  position: absolute;
+  left: 31%;
+  bottom: 9%;
+  width: 38%;
+  height: 43%;
+  border: max(1px, 0.2cqw) solid #66727a;
+  border-radius: 1px;
+}
+
+.distant-hoop.shot-scored .backboard-target {
+  animation: backboard-score 0.2s ease-out 1.08s forwards;
+}
+
+.distant-hoop.shot-scored .backboard-target::after {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f5fff8;
+  content: "✓";
+  font-size: clamp(9px, 1.15cqw, 18px);
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 1px 2px #164c33;
+  transform: scale(0.65);
+  transform-origin: center;
+  animation: score-checkmark 0.24s ease-out 1.08s forwards;
+}
+
+@keyframes backboard-score {
+  to {
+    border-color: #24804d;
+    background: #35a866;
+  }
+}
+
+@keyframes score-checkmark {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hoop-net {
+  position: absolute;
+  z-index: 2;
+  left: 36%;
+  top: 24%;
+  width: 28%;
+  height: 20%;
+  background:
+    linear-gradient(90deg, #b4b2a866 0%, #fff8 15%, transparent 35%, transparent 65%, #fff8 85%, #a7a59588 100%),
+    repeating-linear-gradient(72deg, transparent 0 4px, #f5f4e9 4px 5px, transparent 5px 8px),
+    repeating-linear-gradient(108deg, transparent 0 4px, #f5f4e9 4px 5px, transparent 5px 8px);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+  filter: drop-shadow(1px 1px 1px #34453f88);
+}
+
+.hoop-net::before,
+.hoop-net::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.hoop-net::before {
+  top: 0;
+  bottom: 0;
+  border-bottom: 2px solid #f5f4e9;
+  border-radius: 0 0 50% 50%;
+  box-shadow: inset 0 -2px 3px #8f8e8080;
+}
+
+.hoop-net::after {
+  top: 48%;
+  height: 1px;
+  background: #f5f4e9c9;
+  box-shadow: 0 1px 1px #8f8e8070;
+}
+
+.hoop-rim {
+  position: absolute;
+  z-index: 3;
+  left: 31%;
+  top: 23%;
+  width: 38%;
+  height: 5%;
+  border: max(2px, 0.35cqw) solid #e44b37;
+  border-radius: 50%;
+  background: #e44b3740;
+  box-shadow: 0 1px 2px #473c3780;
+}
+
+.distant-hoop.shot-scored .hoop-rim {
+  animation: rim-score 0.2s ease-out 1.08s forwards;
+}
+
+@keyframes rim-score {
+  to {
+    border-color: #35a866;
+    background: #35a86666;
+  }
+}
+
+.canvas {
+  position: relative;
+  z-index: 1;
+}
+
+.animation-controls {
+  position: absolute;
+  z-index: 10;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: end;
+  gap: 16px;
+  padding: 10px 12px;
+  border: 1px solid #3a3a5e;
+  border-radius: 6px;
+  background: #0f0f1eee;
+}
+
+.animation-control {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  color: #d4c5a0;
+  font-size: 12px;
+}
+
+.animation-control input {
+  width: 100%;
+  accent-color: #d4c5a0;
+  cursor: pointer;
+}
+
+.playback-toggle {
+  flex-shrink: 0;
+  margin-bottom: 1px;
+}
+
+/* Parse and evaluation errors appear beneath the code editor. */
+.code-error {
+  flex-shrink: 0;
+  max-height: 20%;
+  margin: 10px 14px 14px;
+  padding: 10px 12px;
+  overflow: auto;
+  border: 1px solid #8a4a5e;
+  border-radius: 4px;
+  background: #2a1520;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #ffc9d4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Button that reveals the code column again when it is hidden. */
+.reveal-code {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 10;
+}
+
+.reset-animation {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 10;
+}
+
+/* A centred square that fits the (possibly non-square) animation area. Give your
+   <canvas> this class, so that drawings aren't stretched. */
+.canvas {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+
